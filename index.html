@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COVID-19 Awareness Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>🦠 COVID-19 Awareness Hub</h1>
+      <p>Your reliable guide to Symptoms, Prevention, Treatment, Vaccination, and Updates</p>
+      <a href="#overview" class="btn">Learn More ↓</a>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#symptoms">Symptoms</a></li>
+      <li><a href="#prevention">Prevention</a></li>
+      <li><a href="#treatment">Treatment</a></li>
+      <li><a href="#vaccines">Vaccines</a></li>
+      <li><a href="#longcovid">Long COVID</a></li>
+      <li><a href="#resources">Resources</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="section fade-in">
+      <h2>📖 Overview of COVID-19</h2>
+      <div class="content">
+        <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=600&q=80" alt="COVID-19 virus">
+        <p>
+          COVID-19 is caused by the SARS-CoV-2 virus. It spreads mainly through respiratory droplets. Symptoms range from mild to severe, and some people remain asymptomatic. Staying informed, following preventive measures, and vaccination are key to staying safe.
+        </p>
+      </div>
+    </section>
+
+    <!-- SYMPTOMS -->
+    <section id="symptoms" class="section bg-light fade-in">
+      <h2>🤒 Symptoms</h2>
+      <div class="card-grid">
+        <div class="card">🌡️ Fever / Chills</div>
+        <div class="card">😮‍💨 Cough / Shortness of Breath</div>
+        <div class="card">🤕 Headache / Muscle Pain</div>
+        <div class="card">🤧 Sore Throat / Runny Nose</div>
+        <div class="card">😴 Fatigue</div>
+        <div class="card">😶‍🌫️ Loss of Taste or Smell</div>
+      </div>
+      <p class="note">⚠️ Seek medical help if experiencing difficulty breathing, chest pain, confusion, or bluish lips/face.</p>
+    </section>
+
+    <!-- PREVENTION -->
+    <section id="prevention" class="section fade-in">
+      <h2>🛡️ Prevention Measures</h2>
+      <div class="grid-two-columns">
+        <img src="washing hands.jpg" alt="Hand washing and mask">
+        <ul>
+          <li>😷 Wear masks in crowded or indoor areas</li>
+          <li>🧴 Wash hands frequently or use sanitizer</li>
+          <li>↔️ Maintain safe physical distance</li>
+          <li>🏡 Stay home if unwell</li>
+          <li>💉 Get vaccinated and boosted</li>
+          <li>💨 Ensure good ventilation indoors</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TREATMENT -->
+    <section id="treatment" class="section bg-light fade-in">
+      <h2>💊 Treatment</h2>
+      <div class="grid-two-columns reverse">
+        <img src="doctors-1.jpg" alt="COVID-19 treatment">
+        <p>
+          Mild cases recover with rest, hydration, and symptom relief. Severe cases may require hospital care, oxygen therapy, or antivirals. Follow guidance from healthcare professionals.
+        </p>
+      </div>
+    </section>
+
+    <!-- VACCINES -->
+    <section id="vaccines" class="section fade-in">
+      <h2>💉 Vaccination</h2>
+      <div class="grid-two-columns">
+        <img src="vaccine.jpg" alt="Vaccination">
+        <p>
+          Vaccines reduce risk of severe illness and death. Stay up-to-date with doses as recommended. Common vaccines include Pfizer, Moderna, Covaxin, AstraZeneca, etc.
+        </p>
+      </div>
+    </section>
+
+    <!-- LONG COVID -->
+    <section id="longcovid" class="section bg-light fade-in">
+      <h2>📈 Long COVID</h2>
+      <div class="grid-two-columns reverse">
+        <img src="long covid symptoms.png" alt="Long COVID symptoms">
+        <p>
+          Some people experience long-term symptoms like fatigue, brain fog, breathlessness, and pain. Medical guidance and rehabilitation help improve quality of life.
+        </p>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" class="section fade-in">
+      <h2>🔗 Trusted Resources</h2>
+      <ul class="resources">
+        <li><a href="https://www.who.int" target="_blank">🌍 World Health Organization (WHO)</a></li>
+        <li><a href="https://www.cdc.gov/coronavirus" target="_blank">🏥 Centers for Disease Control (CDC)</a></li>
+        <li><a href="https://www.mohfw.gov.in" target="_blank">🇮🇳 Ministry of Health & Family Welfare (India)</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 COVID-19 Awareness Hub | Himanshu Sandipkumar Ahirrao</p>
+  </footer>
+
+  <!-- Scroll animation -->
+  <script>
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+    const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll){
+      entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('appear');
+        appearOnScroll.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => { appearOnScroll.observe(fader); });
+  </script>
+
+</body>
+</html>
